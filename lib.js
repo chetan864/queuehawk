@@ -46,7 +46,7 @@ export const twice = (text, sure, fn, cls = "mini") => { let t; const b = h("but
 // Puts QueueHawk on the phone or computer like any other app. The files are kept there, so it opens even with no internet.
 export function installer(btn, note) {
   if ("serviceWorker" in navigator && isSecureContext) navigator.serviceWorker.register("sw.js").catch(() => {});
-  if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) return;
+  if (matchMedia("(display-mode: standalone)").matches || navigator.standalone || window.inPlayApp) return;
   let ask; btn.hidden = false;
   addEventListener("beforeinstallprompt", e => { e.preventDefault(); ask = e; });
   addEventListener("appinstalled", () => { btn.hidden = note.hidden = true; });

@@ -1,4 +1,4 @@
-import {$, h, call, keepFresh, deviceId, twice, dayText, timeText, toast} from "./lib.js?b=200";
+import {$, h, call, keepFresh, deviceId, twice, dayText, timeText, toast} from "./lib.js?b=210";
 const params = new URLSearchParams(location.search), code = (params.get("q") || "").toLowerCase(), staff = params.has("staff"), id = location.hash.slice(1);
 const off = m => { $("form").hidden = $("mine").hidden = true; $("off").hidden = false; $("offText").textContent = m; };
 let day = "", min = null;

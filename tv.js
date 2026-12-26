@@ -1,4 +1,4 @@
-import {$, h, call, keepFresh} from "./lib.js?b=200";
+import {$, h, call, keepFresh} from "./lib.js?b=210";
 const code = (new URLSearchParams(location.search).get("q") || "").toLowerCase(); let seen = null, audio = null;
 const clock = () => { $("clock").textContent = new Date().toLocaleTimeString([], {hour: "numeric", minute: "2-digit"}); }; clock(); setInterval(clock, 10000);
 function chime() { for (const [f, t] of [[660, 0], [880, .22]]) { const o = audio.createOscillator(), g = audio.createGain(); o.frequency.value = f; o.connect(g).connect(audio.destination); g.gain.setValueAtTime(.35, audio.currentTime + t); g.gain.exponentialRampToValueAtTime(.001, audio.currentTime + t + .5); o.start(audio.currentTime + t); o.stop(audio.currentTime + t + .5); } }

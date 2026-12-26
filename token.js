@@ -1,4 +1,4 @@
-import {$, call, keepFresh, aboutText, timeText} from "./lib.js?b=200";
+import {$, call, keepFresh, aboutText, timeText} from "./lib.js?b=210";
 let id = location.hash.slice(1), last = "";
 const SAY = {called: ["It's your turn", ""], done: ["You're done", "Thank you for waiting."], missed: ["We called you", "We couldn't find you. Please see the counter, and they'll put you back in line."], left: ["You left the queue", "Scan the QR code again if you change your mind."]};
 const end = m => { $("num").textContent = "–"; $("say").textContent = m; $("more").textContent = ""; $("acts").hidden = true; $("serving").textContent = $("about").textContent = ""; };

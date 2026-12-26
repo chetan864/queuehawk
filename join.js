@@ -1,4 +1,4 @@
-import {$, call, keepFresh, aboutText, deviceId} from "./lib.js?b=200";
+import {$, call, keepFresh, aboutText, deviceId} from "./lib.js?b=210";
 const code = (new URLSearchParams(location.search).get("q") || location.hash.slice(1)).toLowerCase();
 const device = deviceId();
 const off = msg => { $("form").hidden = true; $("off").hidden = false; $("offText").textContent = msg; };

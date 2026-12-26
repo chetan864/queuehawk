@@ -1,14 +1,16 @@
-import {$, h, store, config, call, toast, loadScript, keepFresh, getPaddle, localPrices, installer, twice, dayText, timeText} from "./lib.js?b=200";
+import {$, h, store, config, call, toast, loadScript, keepFresh, getPaddle, localPrices, installer, twice, dayText, timeText} from "./lib.js?b=210";
 let me = null, place = null, q = null, busy = false, refresh = () => {};
 const put = (el, ...kids) => el.replaceChildren(...kids.filter(k => k != null && k !== false));
 const show = id => { for (const s of ["signin", "setup", "work"]) $(s).hidden = s !== id; $("signOut").hidden = id === "signin"; };
 const pageUrl = file => new URL(file, location.href).href, joinUrl = code => pageUrl("join.html?q=" + code);
 installer($("installBtn"), $("installNote"));
-const wantsPro = () => location.hash === "#get-pro"; if (wantsPro()) for (const x of document.querySelectorAll(".proNote")) x.hidden = false;
+const wantsPro = () => location.hash === "#get-pro" && !window.inPlayApp; if (wantsPro()) for (const x of document.querySelectorAll(".proNote")) x.hidden = false;
 
 async function start() {
   if (!store.get("session")) return signIn();
   try { me = await call("GET", "/me"); } catch (e) { if (e.status === 401) return signIn(); $("status").textContent = e.message; setTimeout(start, 6000); return; }
+  $("delBox").hidden = me.places.some(p => p.owner);   // an owner deletes the place and account together, in Settings
+  $("delBox").replaceChildren(twice("Delete my account", "Tap again to delete it", async () => { await call("DELETE", "/me"); store.set("session", ""); location.href = "./"; }));
   $("status").textContent = "";
   if (!me.places.length) { show("setup"); return; }
   place = me.places.find(p => p.id === store.get("place")) || me.places[0];
@@ -158,7 +160,8 @@ function hoursForm(x) {
 }
 async function drawPro() {
   const box = $("pro");
-  if (place.pro) { box.replaceChildren(h("h2", {text: "QueueHawk Pro is on"}), h("p", {text: `Paid until ${new Date(place.proUntil - 2 * 86400000).toLocaleDateString()}. It renews by itself. To cancel or change your card, use the link in Paddle's email.`})); return; }
+  if (place.pro) { box.replaceChildren(h("h2", {text: "QueueHawk Pro is on"}), h("p", {text: `Paid until ${new Date(place.proUntil - 2 * 86400000).toLocaleDateString()}.` + (window.inPlayApp ? "" : " It renews by itself. To cancel or change your card, use the link in Paddle's email.")})); return; }
+  if (window.inPlayApp) { box.hidden = true; return; }   // nothing is sold inside the Google Play app
   if (!me.selling) { box.replaceChildren(h("h2", {text: "QueueHawk Pro"}), h("p", {text: "Coming soon: 1,000 tokens a day, 5 queues, 10 staff, appointments, 90-day reports and the API."})); return; }
   const pl = await call("GET", "/plans"), pr = await localPrices(pl);
   const buy = kind => async () => { try { const d = await call("POST", `/places/${place.id}/checkout`, {plan: kind}); (await getPaddle(() => { toast("Payment done. Pro switches on within a minute."); for (const s of [5, 20, 60]) setTimeout(start, s * 1000); })).Checkout.open({items: [{priceId: d.priceId, quantity: 1}], customData: d.customData, settings: {displayMode: "overlay", theme: "light", allowLogout: true}}); } catch (e) { toast(e.message); } };

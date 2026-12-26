@@ -10,13 +10,14 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="app.css?b=201">
+<link rel="stylesheet" href="app.css?b=210">
 <link rel="stylesheet" href="peel.css">
 <meta property="og:title" content="QueueHawk: customers scan, sit down and wait for their turn">
 <meta property="og:description" content="Scan a QR code, get a token on your phone, see when it's your turn. No app to install.">
 <meta property="og:url" content="https://chetan864.github.io/queuehawk/">
 <meta property="og:image" content="https://chetan864.github.io/queuehawk/media/og.png">
 <meta name="twitter:card" content="summary_large_image">
+<script src="inapp.js?b=210"></script>
 <title>QueueHawk: customers scan, sit down and wait for their turn</title>
 </head>
 <body>
@@ -34,16 +35,16 @@
 <section id="video"><h2>Watch it in one minute</h2><p>From the QR code to the next customer. The names in the video are made up. <a href="https://youtu.be/goWLlzIzm0k">Watch it on YouTube</a></p>
 <video class="vid" controls playsinline preload="none" poster="media/queuehawk-demo-poster.jpg"><source src="media/queuehawk-demo.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="media/queuehawk-demo.vtt">Your browser can't play this video.</video></section>
 <section><h2>What it takes off your hands</h2><div class="plans"><div class="card"><h2>"How long will it take?"</h2><p>Customers see an estimate from today's own pace, so they stop asking.</p></div><div class="card"><h2>"Where do I go?"</h2><p>Each person who serves types their counter. The token page and the TV show it.</p></div><div class="card"><h2>"I didn't hear you"</h2><p>Tell someone by WhatsApp or SMS with one tap, from your own phone. QueueHawk charges nothing for messages.</p></div><div class="card"><h2>"Can I come at 4?"</h2><p>Customers book a time, check in on their phone and go ahead of walk-ins.</p></div><div class="card"><h2>"My order is ready?"</h2><p>Food stalls can call any token as soon as the order is ready.</p></div><div class="card"><h2>"When are we busiest?"</h2><p>Reports show tokens by day and hour, waiting times and people who left.</p></div></div></section>
-<section id="pricing"><h2>What it costs</h2>
+<section id="pricing" data-web><h2>What it costs</h2>
 <div class="plans"><div class="card"><h2>Free</h2><p class="price">0</p><ul><li>30 tokens a day</li><li>1 queue</li><li>2 people, with you</li><li>Live tokens, waiting times and the QR poster</li><li>TV screen and counters</li><li>One-tap WhatsApp and SMS from your phone</li><li>Reports for 7 days</li></ul><a class="btn full" href="staff.html">Start free</a></div>
 <div class="card"><h2>Pro</h2><p class="price"><span id="pm">$3.99</span> <small>a month + tax</small></p><p>or <b id="py">$39</b> a year + tax</p><ul><li>1,000 tokens a day</li><li>5 queues, each with its own QR code</li><li>10 people, with you</li><li>Everything in Free</li><li>Appointments</li><li>Reports for 90 days</li><li><a href="api.html">API</a>, to connect your own software</li><li>Cancel any time</li></ul><a class="btn main full" href="staff.html#get-pro">Get Pro</a><p id="soon" class="small muted" hidden>Pro goes on sale soon.</p></div></div>
 <p class="small muted">The dollar price is the standard price. In India it's the same amount in rupees: ₹371 a month or ₹3,622 a year, converted at about ₹92.87 to a dollar (26 December 2026). Prices don't include tax. Paddle.com takes the payment, adds GST, VAT or sales tax for your country and shows the total before you pay. In many countries, checkout shows the price in your own currency. These prices are for the basic version; changes you ask for are priced separately.</p></section>
-<section class="card"><h2>Made for your setup</h2><ul class="tips"><li>QueueHawk can be customised on request to work with any database or system you use, both to read data and to write it back.</li><li>Built for one counter to a few. Support for very large numbers of customers can be added on request.</li></ul><p>Tell us what you need: <a href="mailto:chetan.vs9202@gmail.com?subject=QueueHawk%20for%20my%20place">chetan.vs9202@gmail.com</a></p></section>
-<section class="card"><h2>Good to know</h2><ul class="tips"><li>Names are deleted at the end of each day. Phone numbers are asked for only if you turn that on. They're optional and deleted with the names.</li><li>Customers need a phone with internet. For anyone without one, staff add a name and tell them the number.</li><li>A phone can't be woken up by the page, so staff still call out the token or name, or send a message.</li><li>Install it from the button above. It opens like any other app, but tokens need the internet.</li></ul></section>
+<section class="card" data-web><h2>Made for your setup</h2><ul class="tips"><li>QueueHawk can be customised on request to work with any database or system you use, both to read data and to write it back.</li><li>Built for one counter to a few. Support for very large numbers of customers can be added on request.</li></ul><p>Tell us what you need: <a href="mailto:chetan.vs9202@gmail.com?subject=QueueHawk%20for%20my%20place">chetan.vs9202@gmail.com</a></p></section>
+<section class="card"><h2>Good to know</h2><ul class="tips"><li>Names are deleted at the end of each day. Phone numbers are asked for only if you turn that on. They're optional and deleted with the names.</li><li>Customers need a phone with internet. For anyone without one, staff add a name and tell them the number.</li><li>A phone can't be woken up by the page, so staff still call out the token or name, or send a message.</li><li data-web>Install it from the button above. It opens like any other app, but tokens need the internet.</li></ul></section>
 <section class="card" id="share"><div class="row"><div class="qr"><img src="media/qr.svg" width="196" height="196" loading="lazy" alt="QR code that opens QueueHawk"></div><div class="grow"><h2>Share QueueHawk</h2><p>Point a phone camera at the code, or send the link.</p><p><a href="https://chetan864.github.io/queuehawk/">chetan864.github.io/queuehawk</a></p><p><a class="btn mini" href="media/qr-card.png" download="queuehawk-qr.png">Save as a picture</a></p></div></div></section>
-<p class="small muted"><strong>QueueHawk is for sale.</strong> If you would like to buy the whole app, email <a href="mailto:chetan.vs9202@gmail.com?subject=Buying%20QueueHawk">chetan.vs9202@gmail.com</a>.</p>
+<p class="small muted" data-web><strong>QueueHawk is for sale.</strong> If you would like to buy the whole app, email <a href="mailto:chetan.vs9202@gmail.com?subject=Buying%20QueueHawk">chetan.vs9202@gmail.com</a>.</p>
 </main>
-<footer class="foot"><a href="runbooks.html">Runbooks</a> · <a href="api.html">API</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms and refunds</a> · <a href="https://chetan864.github.io/">Hawk family</a></footer>
-<script type="module" src="home.js?b=200"></script>
+<footer class="foot"><a href="runbooks.html">Runbooks</a> · <a href="api.html">API</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms<span data-web> and refunds</span></a><span data-web> · <a href="https://chetan864.github.io/">Hawk family</a></span></footer>
+<script type="module" src="home.js?b=210"></script>
 </body>
 </html>
