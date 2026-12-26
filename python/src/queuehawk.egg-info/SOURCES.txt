@@ -1,0 +1,11 @@
+LICENSE
+MANIFEST.in
+README.md
+pyproject.toml
+src/queuehawk/__init__.py
+src/queuehawk/py.typed
+src/queuehawk.egg-info/PKG-INFO
+src/queuehawk.egg-info/SOURCES.txt
+src/queuehawk.egg-info/dependency_links.txt
+src/queuehawk.egg-info/entry_points.txt
+src/queuehawk.egg-info/top_level.txt
