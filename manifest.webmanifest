@@ -2,7 +2,7 @@
   "name": "QueueHawk",
   "short_name": "QueueHawk",
   "description": "Call the next customer with one tap. They wait sitting down, with a token on their phone.",
-  "id": "./staff.html",
+  "id": "/queuehawk/",
   "start_url": "./staff.html",
   "scope": "./",
   "display": "standalone",
