@@ -3,7 +3,7 @@
 [Website](https://chetan864.github.io/queuehawk/) · [Watch it in one minute](https://youtu.be/goWLlzIzm0k)
 
 Customers scan a QR code, get a token on their phone and see when it's their turn. Staff call the next person with one tap.
-Pages: `docs/`. Server: `worker.js` (Cloudflare Worker + D1 database). Tests: `node --test server/tests/*.test.mjs`.
+Pages: the top folder of this repository. Server: `worker.js` (Cloudflare Worker + D1 database). Tests: `node --test server/tests/*.test.mjs`.
 
 ## What runs where
 - **Worker `queuehawk-api`**: paste `dist/queuehawk-worker.js` into the Cloudflare editor. Build it with
@@ -16,12 +16,12 @@ Pages: `docs/`. Server: `worker.js` (Cloudflare Worker + D1 database). Tests: `n
 | `PADDLE_WEBHOOK_SECRET` (secret) | proves a payment message is from Paddle. Pro goes on sale once this is set |
 | `MAIL_URL` | web address of `mail-script.gs`. The email box on the join page shows once this is set |
 
-The Google sign-in id and the Paddle price ids aren't secret, so they are in `worker.js`. Paddle's public client token is in `docs/config.json`.
+The Google sign-in id and the Paddle price ids aren't secret, so they are in `worker.js`. Paddle's public client token is in `config.json`.
 
 ## Prices
 Pro is $3.99 a month or $39 a year. India pays the same amount converted: ₹371 or ₹3,622 (₹92.87 to a dollar, 26 December 2026). Tax is always added on top.
 
 ## Version 2 (26 December 2026)
-Counters, the waiting room screen, one-tap WhatsApp and SMS from the staff member's own phone, waiting times, calling in any order (food stalls), reports, installing on a phone or computer. Pro adds appointments, 90-day reports and the API (`docs/api.html`), with signed messages to the owner's software.
+Counters, the waiting room screen, one-tap WhatsApp and SMS from the staff member's own phone, waiting times, calling in any order (food stalls), reports, installing on a phone or computer. Pro adds appointments, 90-day reports and the API (`api.html`), with signed messages to the owner's software.
 
 To move an existing database from version 1, run `upgrade-2.sql` once, then deploy the new Worker.

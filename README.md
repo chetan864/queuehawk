@@ -32,7 +32,7 @@ These prices are for the basic version. It can be customised to work with any da
 
 | Folder | What it is |
 |---|---|
-| [`docs/`](docs) | The website and the app's pages |
+| The files here, `icons/`, `media/` and `vendor/` | The website and the app's pages |
 | [`server/`](server) | The server: a Cloudflare Worker with a D1 database, its tests and setup steps |
 | [`python/`](python) | The free `queuehawk` Python package for the API |
 
