@@ -4,6 +4,7 @@ const put = (el, ...kids) => el.replaceChildren(...kids.filter(k => k != null &&
 const show = id => { for (const s of ["signin", "setup", "work"]) $(s).hidden = s !== id; $("signOut").hidden = id === "signin"; };
 const pageUrl = file => new URL(file, location.href).href, joinUrl = code => pageUrl("join.html?q=" + code);
 installer($("installBtn"), $("installNote"));
+const wantsPro = () => location.hash === "#get-pro"; if (wantsPro()) for (const x of document.querySelectorAll(".proNote")) x.hidden = false;
 
 async function start() {
   if (!store.get("session")) return signIn();
@@ -12,6 +13,7 @@ async function start() {
   if (!me.places.length) { show("setup"); return; }
   place = me.places.find(p => p.id === store.get("place")) || me.places[0];
   show("work"); pick(place.queues.find(x => x.id === store.get("queue")) || place.queues[0]);
+  if (wantsPro() && place.owner !== false) setTimeout(() => $("pro").scrollIntoView({block: "center"}), 1200);
   if (me.alerts?.length) $("alerts").replaceChildren(h("div", {cls: "card"}, h("h2", {text: "Payments to look at"}), h("ul", {cls: "list"}, me.alerts.map(a => h("li", {}, h("span", {text: a.detail}), h("button", {cls: "mini", on: {click: async () => { await call("DELETE", "/alerts/" + a.id); $("alerts").replaceChildren(); start(); }}}, "Done"))))));
 }
 async function signIn() {
